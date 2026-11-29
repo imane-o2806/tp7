@@ -126,7 +126,7 @@ https://github.com/imane-o2806/tp7/actions/runs/46441645363 ; 2 m 46 s ; termin�
 Le nom complet de l'image publiée (dernière ligne de l'étape « Publier l'image ») :
 
 ```
-ghcr.io/imane-o2806/maintai:v0.5.0
+ghcr.io/imane-o2806/maintai:v0.5.1
 ```
 
 Sur le PC de déploiement (prénom du membre : Imane), sortie de `docker compose ps` :
