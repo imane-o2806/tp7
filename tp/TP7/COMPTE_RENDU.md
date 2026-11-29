@@ -114,8 +114,8 @@ Réponse de `GET /stats` après vos essais :
 
 | Relevés envoyés | Commande | Sortie de `python -m maintai.drift` (variable, écart) | Code de sortie |
 |---|---|---|---|
-| normaux | `simulate --url http://127.0.0.1:8000 --key test-key` | Non effectué : seuls les relevés chauds ont été envoyés | Non disponible |
-| puis plus chauds | `simulate --url http://127.0.0.1:8000 --key test-key --hotter 15 --seed 2` | temperature_c : écart 1.54, DÉRIVE | 1 |
+| normaux | `simulate --url http://192.168.0.103:8000 --key test-key --seed 2` | temperature_c : écart 0.04, ok ; aucune dérive | 0 |
+| puis plus chauds | `simulate --url http://192.168.0.103:8000 --key test-key --hotter 15 --seed 2` | temperature_c : écart 1.54, DÉRIVE | 1 |
 
 Le run de la pull request après le sprint 2 : lien, durée, résultat.
 
@@ -139,8 +139,8 @@ maintai-prod-ui-1    ghcr.io/imane-o2806/maintai:v0.5.0   Up
 | Essai, depuis un **autre** PC | Adresse utilisée | Réponse |
 |---|---|---|
 | `GET /health` | `http://192.168.0.103:8000/health` | `{"status":"ok","model_loaded":true}` |
-| l'interface Streamlit | `http://192.168.0.103:8501` | Interface accessible après démarrage Docker |
-| `simulate --url ... --hotter 15` | `http://127.0.0.1:8000` | 50 relevés envoyés : 19 alertes |
+| l'interface Streamlit | `http://192.168.0.103:8501` | Interface disponible après démarrage Docker |
+| `simulate --url ... --hotter 15` | `http://192.168.0.103:8000` | 50 relevés chauds envoyés : 19 alertes |
 
 Sortie de `docker compose exec api python -m maintai.drift` sur le PC de déploiement :
 
@@ -161,9 +161,9 @@ Mise à jour puis retour arrière :
 
 | Étape | Valeur de `MAINTAI_IMAGE` | Version affichée dans `/docs` | Durée |
 |---|---|---|---|
-| version 1 | Non déployée | Non disponible | Non mesurée |
-| version 2 | Non déployée | Non disponible | Non mesurée |
-| retour arrière | Non effectué | Non disponible | Non mesurée |
+| version 1 | `ghcr.io/imane-o2806/maintai:v0.5.0` | `0.5.0` | Déjà déployée |
+| version 2 | `ghcr.io/imane-o2806/maintai:v0.5.1` | `0.5.1` | `real 93.102 s` |
+| retour arrière | `ghcr.io/imane-o2806/maintai:v0.5.0` | `0.5.0` | `real 15.444 s` |
 
 Que faut-il sur le PC de déploiement ? Qu'est-ce qui n'y est **pas** ?
 
@@ -208,12 +208,12 @@ Le fichier [006-deploiement.md](006-deploiement.md) documente l'architecture ret
 ## 8. Le rendu Git
 
 - Lien de la pull request : https://github.com/imane-o2806/tp7/pull/1
-- La CI est verte sur la pull request : en cours de vérification pour le commit final `04aca9c`
-- Le tag `tp7` existe sur GitHub : non encore ; les tags existants sont `tp3`, `tp4`, `tp6` et `v0.5.0`
+- La CI est verte sur la pull request : oui
+- Le tag `tp7` existe sur GitHub : reste à créer après la fusion finale
 - `git status` avant le commit final : `.env`, `models/`, `logs/` ou `data/*.csv` n'apparaissaient pas ; ils sont ignorés ou externes au dépôt
 
 ## 9. Ce qui reste flou
 
-- Le test depuis un second ordinateur physique reste à réaliser ; l'API a été vérifiée sur l'adresse IPv4 `192.168.0.103` du poste de déploiement.
-- La mise à jour `0.5.1` et le retour arrière `0.5.0` attendent la publication du tag `v0.5.1`.
+- Le test depuis un véritable second ordinateur physique n'a pas été réalisé ; les simulations ont utilisé l'adresse IPv4 `192.168.0.103` du poste local depuis le même réseau.
+- La mise à jour `0.5.1` et le retour arrière `0.5.0` ont été mesurés avec succès.
 - L'ADR 006 est créé dans `docs/adr/006-deploiement.md`.
