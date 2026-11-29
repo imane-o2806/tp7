@@ -192,7 +192,7 @@ Je recommande de garder la chaîne actuelle : MLflow pour les expériences, DVC 
 
 Dans `docs/adr/006-deploiement.md` : comment l'image et le modèle arrivent sur le PC de déploiement, et comment revenir en arrière. Résumez en deux phrases :
 
-Le fichier ADR 006 n'existe pas encore dans cette copie du dépôt. L'architecture prévue consiste à récupérer sur GHCR une image identifiée par son tag et à fournir séparément le modèle entraîné ainsi que les données à partir de l'artefact Actions ; pour revenir en arrière, il suffit de remettre l'ancien tag dans `MAINTAI_IMAGE`, puis de relancer Docker Compose.
+Le fichier [006-deploiement.md](006-deploiement.md) documente l'architecture retenue. GitHub Actions construit l'image, GHCR la conserve sous un tag `v*`, et Docker Compose récupère cette image sur la machine de déploiement. Le modèle, les données, la clé API et les journaux restent séparés de l'image ; pour revenir en arrière, il suffit de changer `MAINTAI_IMAGE` dans `.env`, puis de relancer `docker compose up -d`.
 
 ## 7. Questions de compréhension
 
@@ -208,12 +208,12 @@ Le fichier ADR 006 n'existe pas encore dans cette copie du dépôt. L'architectu
 ## 8. Le rendu Git
 
 - Lien de la pull request : https://github.com/imane-o2806/tp7/pull/1
-- La CI est verte sur la pull request : oui
-- Le tag `tp7` existe sur GitHub : non ; le tag existant est `v0.5.0`
-- `git status` avant le commit : `.env`, `models/`, `logs/` ou `data/*.csv` apparaissaient-ils ? non ; le statut est propre après le commit
+- La CI est verte sur la pull request : en cours de vérification pour le commit final `04aca9c`
+- Le tag `tp7` existe sur GitHub : non encore ; les tags existants sont `tp3`, `tp4`, `tp6` et `v0.5.0`
+- `git status` avant le commit final : `.env`, `models/`, `logs/` ou `data/*.csv` n'apparaissaient pas ; ils sont ignorés ou externes au dépôt
 
 ## 9. Ce qui reste flou
 
-- Le test depuis un second ordinateur physique n'a pas été réalisé ; la réponse a été vérifiée par l'adresse IPv4 du poste local.
-- Le retour arrière vers une ancienne image n'a pas été testé, faute d'une seconde image publiée.
-- Le fichier `docs/adr/006-deploiement.md` n'existe pas encore dans cette copie du dépôt.
+- Le test depuis un second ordinateur physique reste à réaliser ; l'API a été vérifiée sur l'adresse IPv4 `192.168.0.103` du poste de déploiement.
+- La mise à jour `0.5.1` et le retour arrière `0.5.0` attendent la publication du tag `v0.5.1`.
+- L'ADR 006 est créé dans `docs/adr/006-deploiement.md`.
